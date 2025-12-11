@@ -1,0 +1,29 @@
+{% extends "main.html" %}
+
+{% block content %}
+  <h1>{% if appointment %}Edit Appointment{% else %}Schedule Appointment{% endif %}</h1>
+  {% if error %}
+    <p style="color: red;">{{ error }}</p>
+  {% endif %}
+  <form method="post">
+    {% csrf_token %}
+    <label for="patient_name">Patient Name:</label>
+    <input type="text" id="patient_name" name="patient_name" value="{% if appointment %}{{ appointment.patient.name }}{% endif %}" required><br><br>
+    <label for="patient_age">Patient Age:</label>
+    <input type="number" id="patient_age" name="patient_age" value="{% if appointment %}{{ appointment.patient.age }}{% endif %}" required><br><br>
+    <label for="patient_contact">Patient Contact:</label>
+    <input type="email" id="patient_contact" name="patient_contact" value="{% if appointment %}{{ appointment.patient.contact }}{% endif %}" required><br><br>
+    <label for="doctor">Doctor:</label>
+    <select id="doctor" name="doctor" required>
+      {% for doctor in doctors %}
+        <option value="{{ doctor.pk }}" {% if appointment and appointment.doctor.pk == doctor.pk %}selected{% endif %}>{{ doctor.name }} ({{ doctor.department.name }})</option>
+      {% endfor %}
+    </select><br><br>
+    <label for="date">Date:</label>
+    <input type="date" id="date" name="date" value="{% if appointment %}{{ appointment.date }}{% endif %}" required><br><br>
+    <label for="time">Time:</label>
+    <input type="time" id="time" name="time" value="{% if appointment %}{{ appointment.time }}{% endif %}" required><br><br>
+    <button type="submit">{% if appointment %}Update{% else %}Schedule{% endif %}</button>
+  </form>
+  <a href="{% url 'appointments' %}" class="back-button">Back to Appointments</a>
+{% endblock content %}

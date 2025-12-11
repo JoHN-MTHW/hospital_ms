@@ -1,0 +1,20 @@
+{% extends "main.html" %}
+
+{% block content %}
+  <h1>{% if staff %}Edit Staff{% else %}Add Staff{% endif %}</h1>
+  <form method="post">
+    {% csrf_token %}
+    <label for="name">Name:</label>
+    <input type="text" id="name" name="name" value="{% if staff %}{{ staff.name }}{% endif %}" required><br><br>
+    <label for="role">Role:</label>
+    <input type="text" id="role" name="role" value="{% if staff %}{{ staff.role }}{% endif %}" required><br><br>
+    <label for="department">Department:</label>
+    <select id="department" name="department" required>
+      {% for dept in departments %}
+        <option value="{{ dept.id }}" {% if staff and staff.department.id == dept.id %}selected{% endif %}>{{ dept.name }}</option>
+      {% endfor %}
+    </select><br><br>
+    <button type="submit">{% if staff %}Update Staff{% else %}Add Staff{% endif %}</button>
+  </form>
+  <a href="{% url 'staff' %}" class="back-button">Back to Staff</a>
+{% endblock content %}

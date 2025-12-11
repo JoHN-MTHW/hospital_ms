@@ -1,0 +1,52 @@
+{% extends "main.html" %}
+
+{% block content %}
+  <h1>Appointments</h1>
+  <a href="{% url 'appointment_form' %}">Schedule New Appointment</a>
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Patient</th>
+        <th>Doctor</th>
+        <th>Date</th>
+        <th>Time</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for appointment in appointments %}
+      <tr>
+        <td>{{ appointment.id }}</td>
+        <td>{{ appointment.patient.name }}</td>
+        <td>{{ appointment.doctor.name }}</td>
+        <td>{{ appointment.date }}</td>
+        <td>{{ appointment.time }}</td>
+        <td><a href="{% url 'edit_appointment' appointment.pk %}">Edit</a> | <a href="{% url 'delete_appointment' appointment.pk %}">Delete</a></td>
+      </tr>
+      {% empty %}
+      <tr>
+        <td colspan="6">No appointments scheduled.</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  
+  <div class="pagination">
+      <span class="step-links">
+          {% if appointments.has_previous %}
+              <a href="?page=1">&laquo; first</a>
+              <a href="?page={{ appointments.previous_page_number }}">previous</a>
+          {% endif %}
+  
+          <span class="current">
+              Page {{ appointments.number }} of {{ appointments.paginator.num_pages }}.
+          </span>
+  
+          {% if appointments.has_next %}
+              <a href="?page={{ appointments.next_page_number }}">next</a>
+              <a href="?page={{ appointments.paginator.num_pages }}">last &raquo;</a>
+          {% endif %}
+      </span>
+  </div>
+{% endblock content %}

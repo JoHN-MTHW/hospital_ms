@@ -1,0 +1,16 @@
+{% extends "main.html" %}
+
+{% block content %}
+  <h1>{% if patient %}Edit Patient{% else %}Add Patient{% endif %}</h1>
+  <form method="post">
+    {% csrf_token %}
+    <label for="name">Name:</label>
+    <input type="text" id="name" name="name" value="{% if patient %}{{ patient.name }}{% endif %}" required><br><br>
+    <label for="age">Age:</label>
+    <input type="number" id="age" name="age" value="{% if patient %}{{ patient.age }}{% endif %}" required><br><br>
+    <label for="contact">Contact:</label>
+    <input type="email" id="contact" name="contact" value="{% if patient %}{{ patient.contact }}{% endif %}" required><br><br>
+    <button type="submit">{% if patient %}Update Patient{% else %}Add Patient{% endif %}</button>
+  </form>
+  <a href="{% url 'patients' %}" class="back-button">Back to Patients</a>
+{% endblock content %}

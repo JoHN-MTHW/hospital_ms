@@ -1,0 +1,16 @@
+{% extends "main.html" %}
+
+{% block content %}
+  <h1>{% if facility %}Edit Facility{% else %}Add Facility{% endif %}</h1>
+  <form method="post">
+    {% csrf_token %}
+    <label for="name">Name:</label>
+    <input type="text" id="name" name="name" value="{% if facility %}{{ facility.name }}{% endif %}" required><br><br>
+    <label for="type">Type:</label>
+    <input type="text" id="type" name="type" value="{% if facility %}{{ facility.type }}{% endif %}" required><br><br>
+    <label for="location">Location:</label>
+    <input type="text" id="location" name="location" value="{% if facility %}{{ facility.location }}{% endif %}" required><br><br>
+    <button type="submit">{% if facility %}Update Facility{% else %}Add Facility{% endif %}</button>
+  </form>
+  <a href="{% url 'facility' %}" class="back-button">Back to Facilities</a>
+{% endblock content %}
